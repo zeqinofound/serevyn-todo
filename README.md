@@ -151,19 +151,6 @@ git clone https://github.com/zeqinofound/serevyn-todo.git
 
 ---
 
-## ❤️ 赞赏支持
-
-沁简待办的所有功能 **100% 永久免费、开源且无任何广告**。如果这款小工具为你带来了片刻清净与效率，欢迎给项目点一颗 **Star ⭐**，请开发者喝杯咖啡：
-
-<details>
-<summary>点击展开赞赏码（自愿支持）</summary>
-<br/>
-<div align="center">
-  <img src="extension/assets/tip-qr.jpg" alt="克里斯的赞赏码" width="240" />
-</div>
-</details>
-
----
 
 ## 📄 开源协议
 
