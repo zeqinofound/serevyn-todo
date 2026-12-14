@@ -1,0 +1,22 @@
+{
+  "extName": {
+    "message": "沁简待办 — 纯净克制的流体质感待办清单",
+    "description": "Extension full name in Chrome & Edge stores"
+  },
+  "extShortName": {
+    "message": "沁简待办",
+    "description": "Short name shown in browser UI"
+  },
+  "extDescription": {
+    "message": "纯净克制的流体光学待办扩展，原生适配 Chrome、Edge、Ego Lite 等 Chromium 浏览器。支持 60fps 物理弹簧交互、多清单、截止提醒、日夜双模式与本地优先隐私保护。",
+    "description": "Extension description"
+  },
+  "actionTitle": {
+    "message": "沁简待办 (Serevyn Todo)",
+    "description": "Toolbar icon tooltip"
+  },
+  "reminderNotificationTitle": {
+    "message": "待办提醒 · 沁简待办",
+    "description": "Desktop notification title when a task is due"
+  }
+}

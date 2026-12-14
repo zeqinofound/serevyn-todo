@@ -1,0 +1,14 @@
+# OS & Editor Junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local unpacked build artifacts (keep release zip or manage via GitHub Releases)
+dist/*/
+*.crx
+*.pem
+*.log

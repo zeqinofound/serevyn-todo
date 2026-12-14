@@ -1,0 +1,2152 @@
+/* ==========================================================================
+   Dewdrop Todo — Apple Liquid Glass Design System (DESIGN_SPEC.md v1.0)
+   - Surface palette: #EFEFF4 system gray + #FFFFFF pure white
+   - Primary accent: #3291FF Apple System Blue, body text: #1D1D1F
+   - Strict 3-tier control heights: 32px (S) / 40px (M) / 48px (L)
+   - Minimum 8px separation between glass controls
+   - Dual-Fresnel rim highlights (top-left white specular + bottom-right cool sky bounce)
+   - Cross-platform typography & custom scrollbar for macOS Chrome + Windows Chrome
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #EFEFF4;
+  --bg-surface: #FFFFFF;
+  --bg-elevated-pill: rgba(255, 255, 255, 0.96);
+  --bg-track: rgba(15, 23, 42, 0.048);
+  --bg-track-hover: rgba(15, 23, 42, 0.075);
+  --bg-glass: rgba(255, 255, 255, 0.88);
+  --bg-glass-sheet: rgba(255, 255, 255, 0.94);
+
+  --border-subtle: rgba(15, 23, 42, 0.055);
+  --divider-color: rgba(15, 23, 42, 0.08);
+  --kbd-bg: rgba(255, 255, 255, 0.72);
+  --check-ring: #C7C7CC;
+  --scrollbar-thumb: rgba(29, 29, 31, 0.15);
+  --scrollbar-thumb-hover: rgba(29, 29, 31, 0.28);
+
+  --text-primary: #1D1D1F;
+  --text-secondary: #6E6E73;
+  --text-tertiary: #AEAEB2;
+  --strike-color: rgba(160, 160, 168, 0.88);
+
+  --accent-blue: #3291FF;
+  --accent-blue-press: #1A7AE8;
+  --accent-blue-soft: rgba(50, 145, 255, 0.11);
+  --accent-green: #34C759;
+  --accent-orange: #FF9500;
+  --accent-red: #FF3B30;
+  --accent-purple: #AF52DE;
+  --list-accent: #3291FF;
+  --status-green-bg: rgba(52, 199, 89, 0.13);
+  --status-green-text: #1E9E42;
+
+  /* Dual-Fresnel Optical Liquid Glass Rim & Cool Diffused Shadow */
+  --shadow-liquid-pill:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.98),
+    inset 0.5px 0 0.5px rgba(255, 255, 255, 0.72),
+    inset -0.5px -1px 1.2px rgba(56, 189, 248, 0.24),
+    0 0 0 0.5px rgba(15, 23, 42, 0.06),
+    0 3px 10px -2px rgba(15, 35, 66, 0.10),
+    0 1px 2.5px rgba(15, 23, 42, 0.05);
+
+  --shadow-card:
+    0 1px 2.5px rgba(15, 23, 42, 0.04),
+    0 0 0 0.5px rgba(15, 23, 42, 0.055);
+
+  --shadow-card-hover:
+    0 4px 12px -3px rgba(15, 35, 66, 0.08),
+    0 0 0 0.5px rgba(15, 23, 42, 0.075);
+
+  --shadow-card-drag:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.96),
+    0 14px 32px -6px rgba(15, 35, 66, 0.17),
+    0 4px 10px rgba(15, 23, 42, 0.07),
+    0 0 0 1px rgba(50, 145, 255, 0.24);
+
+  --shadow-sheet:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.96),
+    0 18px 42px -8px rgba(15, 35, 66, 0.22),
+    0 0 0 0.5px rgba(15, 23, 42, 0.08);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI",
+    system-ui, sans-serif;
+}
+
+/* Apple HIG Dark Mode — Deep Graphite & Subtle Optical Glass Bevels (Zero Neon) */
+html[data-theme="dark"] {
+  --bg-canvas: #121214;
+  --bg-surface: #1C1C1E;
+  --bg-elevated-pill: rgba(58, 58, 62, 0.96);
+  --bg-track: rgba(255, 255, 255, 0.068);
+  --bg-track-hover: rgba(255, 255, 255, 0.11);
+  --bg-glass: rgba(44, 44, 46, 0.86);
+  --bg-glass-sheet: rgba(32, 32, 36, 0.95);
+
+  --border-subtle: rgba(255, 255, 255, 0.075);
+  --divider-color: rgba(255, 255, 255, 0.085);
+  --kbd-bg: rgba(255, 255, 255, 0.08);
+  --check-ring: #545458;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.18);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
+
+  --text-primary: #F5F5F7;
+  --text-secondary: #98989D;
+  --text-tertiary: #636366;
+  --strike-color: rgba(110, 110, 118, 0.88);
+
+  --accent-blue: #0A84FF;
+  --accent-blue-press: #409CFF;
+  --accent-blue-soft: rgba(10, 132, 255, 0.18);
+  --accent-green: #30D158;
+  --accent-orange: #FF9F0A;
+  --accent-red: #FF453A;
+  --accent-purple: #BF5AF2;
+  --status-green-bg: rgba(48, 209, 88, 0.18);
+  --status-green-text: #32D74B;
+
+  --shadow-liquid-pill:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.18),
+    inset 0.5px 0 0.5px rgba(255, 255, 255, 0.10),
+    inset -0.5px -1px 1.2px rgba(56, 189, 248, 0.14),
+    0 0 0 0.5px rgba(0, 0, 0, 0.48),
+    0 4px 12px -2px rgba(0, 0, 0, 0.42);
+
+  --shadow-card:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.06),
+    0 2px 6px rgba(0, 0, 0, 0.28),
+    0 0 0 0.5px rgba(255, 255, 255, 0.05);
+
+  --shadow-card-hover:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.09),
+    0 6px 16px -3px rgba(0, 0, 0, 0.42),
+    0 0 0 0.5px rgba(255, 255, 255, 0.09);
+
+  --shadow-card-drag:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.16),
+    0 16px 36px -6px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(10, 132, 255, 0.36);
+
+  --shadow-sheet:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.14),
+    0 22px 48px -8px rgba(0, 0, 0, 0.65),
+    0 0 0 0.5px rgba(255, 255, 255, 0.10);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  scrollbar-width: none;
+  user-select: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Flicker-Free In-Shell GPU Radial Optical Wave + Synchronized 60fps Theme Dissolve
+   (Zero root view-transition pseudo-tree -> Zero CopyOutputRequest / DWM WS_POPUP HWND or taskbar flash!) */
+.theme-optical-wave {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 85;
+  opacity: 0;
+  transform: scale3d(0.08, 0.08, 1);
+  will-change: transform, opacity;
+}
+
+.theme-optical-wave.is-to-dark {
+  background: radial-gradient(
+    circle,
+    rgba(10, 132, 255, 0.20) 0%,
+    rgba(18, 18, 22, 0.24) 48%,
+    rgba(18, 18, 22, 0) 72%
+  );
+}
+
+.theme-optical-wave.is-to-light {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(50, 145, 255, 0.15) 48%,
+    rgba(255, 255, 255, 0) 72%
+  );
+}
+
+.theme-optical-wave.is-rippling {
+  animation: themeWaveExpand 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes themeWaveExpand {
+  0% {
+    opacity: 0.90;
+    transform: scale3d(0.08, 0.08, 1);
+  }
+  55% {
+    opacity: 0.50;
+  }
+  100% {
+    opacity: 0;
+    transform: scale3d(1.04, 1.04, 1);
+  }
+}
+
+html.is-theme-transitioning,
+html.is-theme-transitioning body,
+html.is-theme-transitioning .app-shell,
+html.is-theme-transitioning .app-title,
+html.is-theme-transitioning .icon-glass-btn,
+html.is-theme-transitioning .list-pill,
+html.is-theme-transitioning .list-pill-count,
+html.is-theme-transitioning .add-list-pill,
+html.is-theme-transitioning .list-active-thumb,
+html.is-theme-transitioning .search-capsule,
+html.is-theme-transitioning .search-input,
+html.is-theme-transitioning .segmented-capsule,
+html.is-theme-transitioning .segmented-thumb,
+html.is-theme-transitioning .segment-btn,
+html.is-theme-transitioning .composer-card,
+html.is-theme-transitioning .composer-input,
+html.is-theme-transitioning .composer-due-btn,
+html.is-theme-transitioning .todo-card,
+html.is-theme-transitioning .todo-title,
+html.is-theme-transitioning .todo-title-text,
+html.is-theme-transitioning .check-circle,
+html.is-theme-transitioning .due-chip,
+html.is-theme-transitioning .card-action-btn,
+html.is-theme-transitioning .empty-droplet,
+html.is-theme-transitioning .empty-title,
+html.is-theme-transitioning .empty-sub,
+html.is-theme-transitioning .footer-status-pill,
+html.is-theme-transitioning .footer-count-slot,
+html.is-theme-transitioning .footer-unit-label,
+html.is-theme-transitioning .clear-done-pill,
+html.is-theme-transitioning .clear-done-badge,
+html.is-theme-transitioning .settings-drawer,
+html.is-theme-transitioning .settings-title,
+html.is-theme-transitioning .settings-card,
+html.is-theme-transitioning .settings-row-title,
+html.is-theme-transitioning .settings-row-desc,
+html.is-theme-transitioning .settings-divider,
+html.is-theme-transitioning .lang-pill-group,
+html.is-theme-transitioning .lang-pill-opt,
+html.is-theme-transitioning .done-text-btn,
+html.is-theme-transitioning .mode-action-btn,
+html.is-theme-transitioning .mini-glass-btn,
+html.is-theme-transitioning .privacy-shield-note,
+html.is-theme-transitioning .tip-action-btn,
+html.is-theme-transitioning .tip-modal-card {
+  transition:
+    background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Crisp optical settle when switching interface language */
+.app-shell.is-lang-switching .top-bar,
+.app-shell.is-lang-switching .list-strip-wrap,
+.app-shell.is-lang-switching .search-wrap,
+.app-shell.is-lang-switching .filter-wrap,
+.app-shell.is-lang-switching .composer-wrap,
+.app-shell.is-lang-switching .todo-stream,
+.app-shell.is-lang-switching .bottom-bar,
+.app-shell.is-lang-switching .settings-row-info,
+.app-shell.is-lang-switching .settings-row-title,
+.app-shell.is-lang-switching .settings-title,
+.app-shell.is-lang-switching .done-text-btn,
+.app-shell.is-lang-switching .mode-action-btn,
+.app-shell.is-lang-switching .mini-glass-btn,
+.app-shell.is-lang-switching .tip-action-btn,
+.app-shell.is-lang-switching .backup-actions,
+.app-shell.is-lang-switching .privacy-shield-note,
+.app-shell.is-lang-switching #themePillGroup .lang-pill-opt {
+  animation: langOpticalPulse 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes langOpticalPulse {
+  0% {
+    opacity: 0.42;
+    transform: translate3d(0, 2px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Exact Popup vs Side Panel Frame Geometry — Zero Outer Popup Scrollbar Guarantee */
+body.surface-popup {
+  width: 380px;
+  height: 476px;
+}
+
+body.surface-popup .app-shell {
+  height: 100%;
+  max-height: 100vh;
+}
+
+body.surface-sidepanel {
+  width: 100%;
+  height: 100vh;
+}
+
+.app-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  background: var(--bg-canvas);
+  overflow: hidden;
+  contain: layout paint;
+}
+
+/* Windows & macOS unified subtle overlay scrollbar */
+::-webkit-scrollbar {
+  width: 4.5px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-button:single-button,
+::-webkit-scrollbar-button:vertical:start:decrement,
+::-webkit-scrollbar-button:vertical:end:increment,
+::-webkit-scrollbar-button:horizontal:start:decrement,
+::-webkit-scrollbar-button:horizontal:end:increment {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+button, input, select {
+  font-family: inherit;
+  color: inherit;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+/* Suppress Microsoft Edge / Chromium built-in clear & password reveal overlays */
+input::-ms-clear,
+input::-ms-reveal,
+input::-webkit-search-cancel-button,
+input::-webkit-search-decoration {
+  display: none !important;
+  width: 0;
+  height: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   1. Top Header (Tier S: 32px controls)
+   ========================================================================== */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 15px 0;
+  flex-shrink: 0;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--list-accent);
+  box-shadow: 0 0 0 3px rgba(50, 145, 255, 0.14);
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+  flex-shrink: 0;
+}
+
+.app-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-glass-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow: var(--shadow-liquid-pill);
+  color: var(--text-secondary);
+  transition: color 160ms ease;
+}
+
+.icon-glass-btn:hover {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   2. Multi-List Group Strip (Single-Row Vertical-Wheel -> Horizontal Glide)
+   ========================================================================== */
+.list-strip-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 15px 0;
+  flex-shrink: 0;
+}
+
+.list-strip-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.list-strip-viewport[data-fade="right"] {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 22px), transparent 100%);
+}
+
+.list-strip-viewport[data-fade="left"] {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22px, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 22px, #000 100%);
+}
+
+.list-strip-viewport[data-fade="both"] {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 22px, #000 calc(100% - 22px), transparent 100%);
+}
+
+.list-strip {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  padding: 2px;
+  touch-action: pan-y;
+}
+
+.list-active-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--bg-elevated-pill);
+  box-shadow: var(--shadow-liquid-pill);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, width;
+  transform-origin: center center;
+}
+
+.list-pill {
+  position: relative;
+  z-index: 1;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-track);
+  border: 0.5px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  max-width: 168px;
+  flex-shrink: 0;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.list-pill-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-pill:hover {
+  background: var(--bg-track-hover);
+  color: var(--text-primary);
+}
+
+.list-pill.is-active {
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 600;
+  border-color: transparent;
+}
+
+.list-pill.is-active:hover {
+  background: transparent;
+}
+
+.list-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.list-pill-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+
+.list-pill.is-active .list-pill-count {
+  color: var(--text-secondary);
+}
+
+.list-pill-remove {
+  width: 15px;
+  height: 15px;
+  margin-left: 1px;
+  margin-right: -3px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  opacity: 0.7;
+  transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+
+.list-pill-remove:hover {
+  opacity: 1;
+  background: rgba(255, 59, 48, 0.12);
+  color: var(--accent-red);
+}
+
+.add-list-pill {
+  position: relative;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-track);
+  border: 0.5px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.add-list-pill:hover {
+  background: var(--bg-elevated-pill);
+  color: var(--accent-blue);
+  box-shadow: var(--shadow-liquid-pill);
+}
+
+/* ==========================================================================
+   3. Search Bar with Pinch-Out Clear Button (Tier S: 32px)
+   ========================================================================== */
+.search-wrap {
+  padding: 6px 15px 0;
+  flex-shrink: 0;
+}
+
+.search-capsule {
+  position: relative;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--bg-track);
+  border: 0.5px solid var(--border-subtle);
+  box-shadow: inset 0 1px 1.5px rgba(15, 23, 42, 0.03);
+  display: flex;
+  align-items: center;
+  padding: 0 32px 0 10px;
+  gap: 7px;
+  transition: background-color 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.search-capsule:focus-within {
+  background: var(--bg-surface);
+  border-color: rgba(50, 145, 255, 0.45);
+  box-shadow: 0 0 0 3px rgba(50, 145, 255, 0.14);
+}
+
+.search-icon {
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.search-capsule:focus-within .search-icon {
+  color: var(--accent-blue);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  font-size: 12.5px;
+  color: var(--text-primary);
+}
+
+.search-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.pinch-clear-wrap {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pinch-clear-btn {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(110, 110, 115, 0.22);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  will-change: transform, opacity;
+}
+
+.pinch-clear-btn:hover {
+  background: rgba(110, 110, 115, 0.34);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   4. Segmented Liquid Glass Filter Capsule (Tier S: 32px)
+   ========================================================================== */
+.filter-wrap {
+  padding: 6px 15px 0;
+  flex-shrink: 0;
+}
+
+.segmented-capsule {
+  position: relative;
+  height: 32px;
+  padding: 2px;
+  border-radius: 16px;
+  background: var(--bg-track);
+  border: 0.5px solid var(--border-subtle);
+  box-shadow: inset 0 1px 1.5px rgba(0, 0, 0, 0.04);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  touch-action: none;
+}
+
+.segmented-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  height: 27px;
+  border-radius: 14px;
+  background: var(--bg-elevated-pill);
+  box-shadow: var(--shadow-liquid-pill);
+  pointer-events: none;
+  contain: layout style paint;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+.segment-btn {
+  position: relative;
+  z-index: 1;
+  height: 28px;
+  border-radius: 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 150ms ease;
+}
+
+.segment-btn:hover {
+  color: var(--text-primary);
+}
+
+.segment-btn.is-active {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   5. Primary Task Composer (Tier L: 48px)
+   ========================================================================== */
+.composer-wrap {
+  padding: 8px 15px 4px;
+  flex-shrink: 0;
+}
+
+.composer-card {
+  height: 44px;
+  border-radius: 13px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  padding: 0 8px 0 14px;
+  gap: 8px;
+  transition: box-shadow 180ms ease;
+}
+
+.composer-card:focus-within {
+  box-shadow:
+    0 4px 14px -3px rgba(50, 145, 255, 0.14),
+    0 0 0 1.5px rgba(50, 145, 255, 0.48);
+}
+
+.composer-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  font-size: 14px;
+  color: var(--text-primary);
+  user-select: text;
+}
+
+.composer-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.composer-due-btn {
+  height: 32px;
+  min-width: 32px;
+  padding: 0 8px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--text-secondary);
+  background: transparent;
+  font-size: 11.5px;
+  font-weight: 500;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.composer-due-btn:hover {
+  background: var(--bg-track);
+  color: var(--text-primary);
+}
+
+.composer-due-btn.has-due {
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  padding: 0 10px;
+}
+
+.composer-due-text:empty {
+  display: none;
+}
+
+.composer-submit-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--accent-blue);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.42),
+    0 2px 6px rgba(50, 145, 255, 0.32);
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.composer-submit-btn:hover {
+  background: var(--accent-blue-press);
+}
+
+/* ==========================================================================
+   6. Todo Task Cards Stream (Tier L: 48px min-height, 8px separation)
+   ========================================================================== */
+.todo-stream {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-top: 4px;
+  padding: 2px 15px 8px;
+  position: relative;
+  contain: layout paint;
+}
+
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  will-change: transform, opacity;
+}
+
+.todo-card {
+  position: relative;
+  min-height: 41px;
+  border-radius: 13px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  padding: 7px 10px 7px 11px;
+  gap: 10px;
+  transition: box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.todo-card.is-dragging,
+.todo-card.is-entering,
+.todo-card.is-collapsing,
+.todo-card.is-deleting {
+  will-change: transform, opacity;
+}
+
+.todo-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.todo-card.is-dragging {
+  z-index: 30;
+  background: var(--bg-glass-sheet);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: var(--shadow-card-drag);
+  transition: box-shadow 140ms ease;
+}
+
+.todo-card.is-entering {
+  animation: cardSpringEnter 260ms cubic-bezier(0.22, 1.15, 0.36, 1);
+}
+
+@keyframes cardSpringEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.todo-card.is-collapsing,
+.todo-card.is-deleting {
+  pointer-events: none;
+  overflow: hidden;
+  min-height: 0 !important;
+  transition:
+    height 255ms cubic-bezier(0.32, 0.72, 0, 1),
+    padding-top 255ms cubic-bezier(0.32, 0.72, 0, 1),
+    padding-bottom 255ms cubic-bezier(0.32, 0.72, 0, 1),
+    margin-top 255ms cubic-bezier(0.32, 0.72, 0, 1),
+    margin-bottom 255ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 200ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 255ms cubic-bezier(0.32, 0.72, 0, 1),
+    background-color 160ms ease;
+}
+
+/* Circular iOS Fluid Check Button ("翻过去" + Halo Ripple + Stroke Draw) */
+.check-circle {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.75px solid var(--check-ring);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #FFFFFF;
+  background: transparent;
+  transition:
+    border-color 160ms ease,
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease;
+  will-change: transform;
+}
+
+.check-circle:hover {
+  border-color: var(--card-accent, var(--accent-blue));
+}
+
+.check-circle::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1.5px solid var(--card-accent, var(--accent-blue));
+  opacity: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+}
+
+.check-circle.is-popping::after {
+  animation: checkHaloRipple 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes checkHaloRipple {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.82);
+  }
+}
+
+.check-circle svg {
+  overflow: visible;
+}
+
+.check-circle path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 200ms ease,
+    opacity 120ms ease;
+}
+
+.todo-card.is-done .check-circle {
+  background: var(--card-accent, var(--accent-blue));
+  border-color: var(--card-accent, var(--accent-blue));
+  box-shadow: 0 2px 6px -1px rgba(50, 145, 255, 0.28);
+}
+
+.todo-card.is-done .check-circle path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 260ms cubic-bezier(0.22, 1, 0.36, 1) 35ms,
+    opacity 80ms ease 20ms;
+}
+
+/* Content Column */
+.todo-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.todo-title {
+  font-size: 13.75px;
+  font-weight: 450;
+  color: var(--text-primary);
+  word-break: break-word;
+  line-height: 1.36;
+}
+
+.todo-title-text {
+  background-image: linear-gradient(var(--strike-color), var(--strike-color));
+  background-position: 0 54%;
+  background-repeat: no-repeat;
+  background-size: 0% 1.45px;
+  transition:
+    color 240ms ease,
+    background-size 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.todo-card.is-done .todo-title-text {
+  color: var(--text-tertiary);
+  background-size: 100% 1.45px;
+}
+
+.todo-edit-input {
+  width: 100%;
+  font-size: 13.75px;
+  color: var(--text-primary);
+  background: rgba(50, 145, 255, 0.06);
+  border-radius: 6px;
+  padding: 2px 6px;
+  margin: -2px -6px;
+  user-select: text;
+}
+
+/* Due badge ONLY rendered when dueAt is set */
+.todo-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.due-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3.5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.due-chip.is-overdue {
+  color: var(--accent-red);
+  font-weight: 600;
+}
+
+.todo-card.is-done .due-chip {
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+
+/* Progressive disclosure hover actions — zero clutter at rest */
+.todo-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 150ms ease;
+  flex-shrink: 0;
+}
+
+.todo-card:hover .todo-actions,
+.todo-card:focus-within .todo-actions,
+.todo-card.is-dragging .todo-actions {
+  opacity: 1;
+}
+
+.card-action-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.card-action-btn:hover {
+  background: var(--bg-track);
+  color: var(--text-primary);
+}
+
+.card-action-btn.is-danger:hover {
+  background: rgba(255, 59, 48, 0.10);
+  color: var(--accent-red);
+}
+
+.drag-handle {
+  cursor: grab;
+  touch-action: none;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+/* Empty State — Pure Apple Breathing Whitespace */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 46px 24px 32px;
+  gap: 8px;
+}
+
+.empty-droplet {
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-liquid-pill);
+  color: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.empty-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.empty-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  max-width: 230px;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   7. Sculpted iOS Liquid Glass Footer Capsules & Odometer Counters
+   ========================================================================== */
+.bottom-bar {
+  height: 36px;
+  padding: 1px 15px 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.footer-status-pill {
+  height: 27px;
+  padding: 0 11px 0 9px;
+  border-radius: 13.5px;
+  background: var(--bg-elevated-pill);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-liquid-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 5.5px;
+  will-change: transform;
+  transform-origin: left center;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.footer-status-dot {
+  width: 7.5px;
+  height: 7.5px;
+  border-radius: 50%;
+  background: var(--list-accent, var(--accent-blue));
+  box-shadow: 0 0 0 2.5px rgba(50, 145, 255, 0.16);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    width 240ms cubic-bezier(0.22, 1.22, 0.36, 1),
+    height 240ms cubic-bezier(0.22, 1.22, 0.36, 1),
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.footer-check-icon {
+  opacity: 0;
+  transform: scale(0.35);
+  transition:
+    opacity 160ms ease,
+    transform 240ms cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+.footer-status-pill.is-all-clear .footer-status-dot {
+  width: 14.5px;
+  height: 14.5px;
+  background: var(--accent-green) !important;
+  box-shadow: 0 0 0 2.5px rgba(52, 199, 89, 0.18) !important;
+}
+
+.footer-status-pill.is-all-clear .footer-check-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.footer-status-pill.is-all-clear .footer-count-slot {
+  display: none;
+}
+
+.footer-status-pill.is-all-clear .footer-unit-label {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.footer-count-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  min-width: 8px;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.footer-unit-label {
+  font-size: 11.5px;
+  font-weight: 550;
+  color: var(--text-secondary);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.footer-unit-label.is-mode-swapping {
+  animation: footerModeSwap 240ms cubic-bezier(0.22, 1.15, 0.36, 1);
+}
+
+@keyframes footerModeSwap {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.clear-done-pill {
+  height: 27px;
+  padding: 0 5px 0 9.5px;
+  border-radius: 13.5px;
+  background: var(--bg-elevated-pill);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-liquid-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent-blue);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transform-origin: right center;
+  will-change: transform, opacity;
+  transition:
+    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 270ms cubic-bezier(0.22, 1.24, 0.36, 1),
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 200ms ease;
+}
+
+.clear-done-pill:hover {
+  color: var(--accent-blue-press);
+}
+
+.clear-done-pill:hover .clear-done-badge {
+  background: rgba(50, 145, 255, 0.19);
+}
+
+html[data-theme="dark"] .clear-done-pill:hover .clear-done-badge {
+  background: rgba(10, 132, 255, 0.28);
+}
+
+.clear-done-pill.is-empty {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 6px, 0) scale(0.84) !important;
+}
+
+.clear-done-icon {
+  flex-shrink: 0;
+  opacity: 0.88;
+}
+
+.clear-done-badge {
+  position: relative;
+  min-width: 19px;
+  height: 18px;
+  padding: 0 5.5px;
+  border-radius: 9px;
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  will-change: transform;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+/* SwiftUI .numericText() Directional Odometer Slot-Wheel Keyframes */
+.odometer-curr {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.odometer-exit {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.odometer-curr.roll-in-up {
+  animation: odoInUp 275ms cubic-bezier(0.22, 1.24, 0.36, 1) both;
+}
+
+.odometer-exit.roll-out-up {
+  animation: odoOutUp 235ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.odometer-curr.roll-in-down {
+  animation: odoInDown 275ms cubic-bezier(0.22, 1.24, 0.36, 1) both;
+}
+
+.odometer-exit.roll-out-down {
+  animation: odoOutDown 235ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes odoInUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 105%, 0) scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes odoOutUp {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -105%, 0) scale(0.84);
+  }
+}
+
+@keyframes odoInDown {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -105%, 0) scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes odoOutDown {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 105%, 0) scale(0.84);
+  }
+}
+
+/* ==========================================================================
+   8. Liquid Glass Action Sheets (Due Reminder & New List, Tier M: 40px controls)
+   ========================================================================== */
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(15, 23, 42, 0.20);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: fadeIn 160ms ease;
+}
+
+.glass-sheet {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 50;
+  background: var(--bg-glass-sheet);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: var(--shadow-sheet);
+  animation: sheetUp 220ms cubic-bezier(0.22, 1.12, 0.36, 1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes sheetUp {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.97); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes sheetDown {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.97); }
+}
+
+.sheet-backdrop.is-closing {
+  pointer-events: none;
+  animation: fadeOut 190ms ease forwards;
+}
+
+.glass-sheet.is-closing {
+  pointer-events: none;
+  animation: sheetDown 195ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.sheet-title {
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.sheet-close-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--bg-track);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sheet-close-btn:hover {
+  background: var(--bg-track-hover);
+  color: var(--text-primary);
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.preset-btn {
+  height: 40px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--text-primary);
+  padding: 0 6px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.preset-btn:hover {
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+}
+
+.custom-due-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.custom-due-row {
+  display: flex;
+  gap: 8px;
+}
+
+.apple-input {
+  height: 40px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  box-shadow: inset 0 0 0 1px var(--divider-color);
+  padding: 0 11px;
+  font-size: 12.5px;
+  color: var(--text-primary);
+  flex: 1;
+  min-width: 0;
+  user-select: text;
+}
+
+html[data-theme="dark"] .apple-input {
+  color-scheme: dark;
+}
+
+.apple-input.full-width {
+  width: 100%;
+}
+
+.apple-input:focus {
+  box-shadow:
+    inset 0 0 0 1.5px var(--accent-blue),
+    0 0 0 3px rgba(50, 145, 255, 0.14);
+}
+
+.primary-pill-btn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--accent-blue);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.35),
+    0 2px 6px rgba(50, 145, 255, 0.28);
+}
+
+.primary-pill-btn:hover {
+  background: var(--accent-blue-press);
+}
+
+.secondary-pill-btn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--bg-track);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.secondary-pill-btn:hover {
+  background: var(--bg-track-hover);
+  color: var(--text-primary);
+}
+
+.danger-ghost-btn {
+  margin-top: 10px;
+  width: 100%;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--accent-red);
+  font-size: 12.5px;
+  font-weight: 550;
+  transition: background-color 140ms ease;
+}
+
+.danger-ghost-btn:hover {
+  background: rgba(255, 59, 48, 0.09);
+}
+
+.color-picker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px 0 16px;
+}
+
+.color-swatches {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.color-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.color-swatch.is-selected {
+  transform: scale(1.12);
+  box-shadow:
+    0 0 0 2px var(--bg-surface),
+    0 0 0 4px var(--swatch);
+}
+
+.sheet-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   9. Settings Drawer & iOS Fluid Toggle Switch
+   ========================================================================== */
+.settings-drawer {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: var(--bg-canvas);
+  display: flex;
+  flex-direction: column;
+  animation: drawerSlideIn 240ms cubic-bezier(0.22, 1.08, 0.36, 1) forwards;
+}
+
+.settings-drawer.is-closing {
+  pointer-events: none;
+  animation: drawerSlideOut 210ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+@keyframes drawerSlideIn {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes drawerSlideOut {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(0, 20px, 0) scale(0.985); }
+}
+
+.settings-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 8px;
+  flex-shrink: 0;
+}
+
+.settings-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.done-text-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-liquid-pill);
+  color: var(--accent-blue);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.settings-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.settings-card {
+  background: var(--bg-surface);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  padding: 9.5px 13px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+}
+
+.settings-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-row-title {
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--text-primary);
+}
+
+.settings-row-desc {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.38;
+}
+
+.settings-divider {
+  height: 0.5px;
+  background: var(--divider-color);
+  margin: 8px 0;
+}
+
+/* iOS Fluid Toggle Switch (48x28px track, 24px optical droplet thumb) */
+.fluid-toggle {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border-radius: 14px;
+  background: rgba(120, 120, 128, 0.22);
+  padding: 2px;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+  transition: background-color 200ms ease;
+}
+
+.fluid-toggle.is-on {
+  background: var(--accent-blue);
+}
+
+.fluid-toggle-thumb {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.98),
+    0 2px 5px rgba(15, 23, 42, 0.20),
+    0 0 0 0.5px rgba(15, 23, 42, 0.05);
+  will-change: transform;
+  transform-origin: center center;
+}
+
+/* Tactile Side Panel Mode Action Button (Replaces Switch) */
+.mode-action-btn {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 11px;
+  background: var(--accent-blue);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.38),
+    0 2px 7px rgba(50, 145, 255, 0.28);
+  transition:
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.mode-action-btn:hover {
+  background: var(--accent-blue-press);
+}
+
+.mode-action-btn.is-active {
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  box-shadow: inset 0 0 0 1px rgba(50, 145, 255, 0.26);
+}
+
+.mode-action-btn.is-active:hover {
+  background: rgba(50, 145, 255, 0.18);
+}
+
+.lang-pill-group {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  min-width: 214px;
+  height: 32px;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--bg-track);
+  border: 0.5px solid var(--border-subtle);
+  touch-action: none;
+}
+
+.settings-seg-thumb {
+  height: 27px;
+  border-radius: 8px;
+}
+
+.lang-pill-opt {
+  position: relative;
+  z-index: 1;
+  height: 27px;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 550;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+.lang-pill-opt:hover {
+  color: var(--text-primary);
+}
+
+.lang-pill-opt.is-active {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.privacy-shield-note {
+  margin-top: 7px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: var(--bg-track);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.privacy-shield-note svg {
+  color: var(--status-green-text);
+  flex-shrink: 0;
+}
+
+.backup-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-glass-btn {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 10px;
+  background: var(--bg-track);
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--text-primary);
+  transition: background-color 140ms ease;
+}
+
+.mini-glass-btn:hover {
+  background: var(--bg-track-hover);
+}
+
+/* Voluntary Non-Trader Appreciation Button & Frosted-Glass QR Modal */
+.tip-action-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 10.5px;
+  background: linear-gradient(180deg, rgba(255, 55, 95, 0.12), rgba(255, 149, 0, 0.11));
+  color: #E03558;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5.5px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.65),
+    inset 0 0 0 0.75px rgba(224, 53, 88, 0.20);
+  transition: background-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
+}
+
+.tip-action-btn:hover {
+  background: linear-gradient(180deg, rgba(255, 55, 95, 0.18), rgba(255, 149, 0, 0.16));
+}
+
+html[data-theme="dark"] .tip-action-btn {
+  background: linear-gradient(180deg, rgba(255, 69, 106, 0.20), rgba(255, 159, 10, 0.16));
+  color: #FF6482;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.16),
+    inset 0 0 0 0.75px rgba(255, 100, 130, 0.28);
+}
+
+html[data-theme="dark"] .tip-action-btn:hover {
+  background: linear-gradient(180deg, rgba(255, 69, 106, 0.28), rgba(255, 159, 10, 0.22));
+}
+
+.tip-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 72;
+  background: rgba(15, 23, 42, 0.44);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: fadeIn 150ms ease forwards;
+}
+
+.tip-modal-backdrop.is-closing {
+  pointer-events: none;
+  animation: fadeOut 175ms ease forwards;
+}
+
+.tip-modal-card {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 316px;
+  height: fit-content;
+  z-index: 75;
+  background: #FFFFFF;
+  border-radius: 22px;
+  padding: 14px 16px 15px;
+  box-shadow:
+    0 24px 54px -10px rgba(15, 23, 42, 0.34),
+    0 0 0 0.5px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: tipModalIn 220ms cubic-bezier(0.22, 1.15, 0.36, 1) forwards;
+}
+
+html[data-theme="dark"] .tip-modal-card {
+  background: #242428;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.14),
+    0 26px 58px -10px rgba(0, 0, 0, 0.72),
+    0 0 0 0.5px rgba(255, 255, 255, 0.12);
+}
+
+.tip-modal-card.is-closing {
+  pointer-events: none;
+  animation: tipModalOut 180ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+@keyframes tipModalIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.93);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes tipModalOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.94);
+  }
+}
+
+.tip-modal-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tip-modal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tip-heart-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: rgba(255, 55, 95, 0.13);
+  color: #E03558;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html[data-theme="dark"] .tip-heart-badge {
+  background: rgba(255, 100, 130, 0.22);
+  color: #FF6482;
+}
+
+.tip-modal-title {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.tip-qr-frame {
+  width: 224px;
+  height: 224px;
+  margin: 11px 0 10px;
+  padding: 5px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow:
+    0 8px 22px -4px rgba(15, 35, 66, 0.14),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.tip-qr-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 11px;
+  display: block;
+}
+
+.tip-modal-sub {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.38;
+}
+
+html[data-theme="dark"] .glass-toast {
+  background: rgba(245, 245, 247, 0.94);
+  color: #1D1D1F;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.50);
+}
+
+.glass-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 44px;
+  transform: translateX(-50%);
+  z-index: 80;
+  background: rgba(29, 29, 31, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.22);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: fadeIn 150ms ease;
+}
+
+/* ==========================================================================
+   10. Narrow Sidebar Adaptation (Microsoft Edge Sidebar 300px+ & Ego Lite Split View)
+   ========================================================================== */
+@media (max-width: 360px) {
+  .top-bar {
+    padding: 12px 12px 0;
+  }
+
+  .list-strip-wrap,
+  .search-wrap,
+  .filter-wrap,
+  .composer-wrap,
+  .todo-stream,
+  .bottom-bar {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .settings-top {
+    padding: 12px 12px 8px;
+  }
+
+  .settings-scroll {
+    padding: 4px 12px 18px;
+  }
+
+  .settings-row {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .lang-pill-group {
+    min-width: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .lang-pill-opt {
+    flex: 1;
+    padding: 0 6px;
+  }
+
+  .backup-actions {
+    width: 100%;
+  }
+
+  .backup-actions .mini-glass-btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  .custom-due-row {
+    flex-direction: column;
+  }
+
+  .primary-pill-btn {
+    width: 100%;
+  }
+}

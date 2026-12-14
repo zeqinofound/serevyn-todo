@@ -1,0 +1,22 @@
+{
+  "extName": {
+    "message": "Serevyn Todo — Minimal Fluid Optical Tasks",
+    "description": "Extension full name in Chrome & Edge stores"
+  },
+  "extShortName": {
+    "message": "Serevyn Todo",
+    "description": "Short name shown in browser UI"
+  },
+  "extDescription": {
+    "message": "Restrained, local-first task manager for Chrome, Microsoft Edge, Ego Lite, and Chromium browsers. Features 60fps spring physics, multi-list groups, due reminders, and Light/Dark modes.",
+    "description": "Extension description"
+  },
+  "actionTitle": {
+    "message": "Serevyn Todo",
+    "description": "Toolbar icon tooltip"
+  },
+  "reminderNotificationTitle": {
+    "message": "Task Reminder · Serevyn Todo",
+    "description": "Desktop notification title when a task is due"
+  }
+}
